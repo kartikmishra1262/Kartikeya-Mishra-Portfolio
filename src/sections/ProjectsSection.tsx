@@ -10,48 +10,105 @@ interface Project {
   col1Image1: string;
   col1Image2: string;
   col2Image: string;
+  figmaUrl: string;
 }
 
 const PROJECTS: Project[] = [
   {
     number: '01',
-    category: 'Client',
-    name: 'Nextlevel Studio',
-    col1Image1:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
-    col1Image2:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+    category: 'Personal',
+    name: 'Playtube',
+    col1Image1: '/Projects/Playtube/PTmockup1.jpg',
+    col1Image2: '/Projects/Playtube/PTmockup2.jpg',
+    col2Image: '/Projects/Playtube/PTmockup3.jpg',
+    figmaUrl:
+      'https://www.figma.com/design/PAYHmsQjQmwSzo6Sr2mhEs/PlayTube-Web-Design?node-id=0-1',
   },
   {
     number: '02',
     category: 'Personal',
-    name: 'Aura Brand Identity',
-    col1Image1:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-    col1Image2:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    name: 'Jobsy',
+    col1Image1: '/Projects/Jobsy/Jobsymockup1.jpg',
+    col1Image2: '/Projects/Jobsy/Jobsymockup2.jpg',
+    col2Image: '/Projects/Jobsy/Jobsymockup3.jpg',
+    figmaUrl:
+      'https://www.figma.com/design/z2MLGSABA3gr3jrt51qh21/Freelance-Job-Website-Design-Source-File?node-id=43-3718',
   },
   {
     number: '03',
-    category: 'Client',
-    name: 'Solaris Digital',
-    col1Image1:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
-    col1Image2:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+    category: 'Personal',
+    name: 'Eradio',
+    col1Image1: '/Projects/Eradio/Eradiomockup1.png',
+    col1Image2: '/Projects/Eradio/Eradiomockup2.png',
+    col2Image: '/Projects/Eradio/Eradiomockup3.png',
+    figmaUrl:
+      'https://www.figma.com/design/Jr3a53gRk396XenOkWUAvm/ERadio---2025-Advanced-Mobile-Design-Course--Community-?node-id=0-1',
   },
 ];
 
 const TOTAL_CARDS = PROJECTS.length;
 
 const IMG_RADIUS =
-  'rounded-[26px] sm:rounded-[32px] md:rounded-[38px]';
+  'rounded-[20px] sm:rounded-[28px] md:rounded-[34px]';
+
+/* =========================================================
+   PROJECT IMAGE
+   Preserves the original image aspect ratio.
+========================================================= */
+
+function ProjectImage({
+  src,
+  alt,
+}: {
+  src: string;
+  alt: string;
+}) {
+  return (
+    <div
+      className={`
+        group/image
+        relative
+        w-full
+        shrink-0
+        overflow-hidden
+        bg-[#111111]
+        ${IMG_RADIUS}
+      `}
+    >
+      <img
+        src={src}
+        alt={alt}
+        className="
+          block
+          h-auto
+          w-full
+          object-contain
+          transition-transform
+          duration-700
+          ease-out
+          group-hover/image:scale-[1.02]
+        "
+        loading="lazy"
+      />
+
+      <div
+        className="
+          pointer-events-none
+          absolute
+          inset-0
+          bg-black/0
+          transition-colors
+          duration-500
+          group-hover/image:bg-black/[0.04]
+        "
+      />
+    </div>
+  );
+}
+
+/* =========================================================
+   PROJECT CARD
+========================================================= */
 
 function ProjectCard({
   project,
@@ -83,9 +140,12 @@ function ProjectCard({
         sticky
         top-0
         flex
-        h-screen
+        min-h-screen
         items-center
         justify-center
+        py-5
+        sm:py-6
+        md:py-8
       "
       style={{
         zIndex: index + 1,
@@ -99,59 +159,62 @@ function ProjectCard({
         className="
           group/card
           flex
-          h-[88vh]
           w-full
           flex-col
-          gap-5
+          gap-4
           overflow-hidden
-          rounded-[32px]
+          rounded-[28px]
           border
           border-[#D7E2EA]/55
-          p-4
+          p-3
 
-          sm:gap-6
-          sm:rounded-[40px]
-          sm:p-6
+          sm:gap-5
+          sm:rounded-[36px]
+          sm:p-5
 
-          md:gap-7
-          md:rounded-[48px]
-          md:p-8
+          md:gap-6
+          md:rounded-[44px]
+          md:p-7
         "
       >
-        {/* ================= TOP ROW ================= */}
+        {/* =================================================
+            TOP ROW
+        ================================================= */}
+
         <div
           className="
             flex
-            flex-shrink-0
+            shrink-0
             flex-wrap
             items-center
             justify-between
-            gap-5
+            gap-4
             border-b
             border-[#D7E2EA]/10
-            pb-5
-            sm:pb-6
+            pb-4
+            sm:pb-5
           "
         >
-          <div className="flex min-w-0 items-center gap-5 sm:gap-7 md:gap-9">
+          <div className="flex min-w-0 items-center gap-4 sm:gap-6 md:gap-8">
+            {/* PROJECT NUMBER */}
 
-            {/* NUMBER */}
             <span
               className="
-                flex-shrink-0
+                shrink-0
                 font-black
                 text-[#D7E2EA]/30
               "
               style={{
-                fontSize: 'clamp(3.5rem, 8vw, 105px)',
-                lineHeight: 0.75,
+                fontSize: 'clamp(3rem, 7vw, 90px)',
+                lineHeight: 0.8,
               }}
             >
               {project.number.split('').map((digit, digitIndex) => (
                 <span
                   key={digitIndex}
                   style={{
-                    marginRight: digitIndex === 0 ? '3px' : '0',
+                    marginRight:
+                      digitIndex === 0 ? '3px' : '0',
                   }}
                 >
                   {digit}
@@ -159,12 +222,12 @@ function ProjectCard({
               ))}
             </span>
 
-            {/* DETAILS */}
+            {/* PROJECT DETAILS */}
+
             <div className="min-w-0">
               <div className="mb-2 flex items-center gap-2.5">
                 <span className="h-[5px] w-[5px] rounded-full bg-[#D7E2EA]/50" />
 
-                {/* CLIENT / PERSONAL */}
                 <span
                   className="
                     text-[9px]
@@ -179,7 +242,6 @@ function ProjectCard({
                 </span>
               </div>
 
-              {/* PROJECT NAME */}
               <h3
                 className="
                   font-bold
@@ -197,152 +259,66 @@ function ProjectCard({
             </div>
           </div>
 
-          {/* EXISTING BUTTON */}
-          <LiveProjectButton />
+          {/* LIVE PROJECT BUTTON */}
+
+          <LiveProjectButton href={project.figmaUrl} />
         </div>
 
-        {/* ================= IMAGE GRID ================= */}
+        {/* =================================================
+            IMAGE GRID
+        ================================================= */}
+
         <div
           className="
             flex
-            min-h-0
-            flex-1
-            gap-3
-            overflow-hidden
-            sm:gap-4
+            w-full
+            items-stretch
+            gap-2
+            sm:gap-3
+            md:gap-4
           "
         >
-          {/* LEFT COLUMN */}
+          {/* LEFT COLUMN: TWO STACKED IMAGES */}
+
           <div
             className="
               flex
-              min-h-0
+              w-[39%]
+              min-w-0
               flex-col
-              gap-3
-              sm:gap-4
+              justify-center
+              gap-2
+              sm:gap-3
+              md:gap-4
             "
-            style={{
-              width: '39%',
-            }}
           >
-            {/* IMAGE 1 */}
-            <div
-              className={`
-                group/image
-                relative
-                min-h-0
-                flex-1
-                overflow-hidden
-                ${IMG_RADIUS}
-              `}
-            >
-              <img
-                src={project.col1Image1}
-                alt={`${project.name} preview 1`}
-                className="
-                  h-full
-                  w-full
-                  object-cover
-                  transition-transform
-                  duration-700
-                  ease-out
-                  group-hover/image:scale-[1.035]
-                "
-                loading="lazy"
-              />
-
-              <div
-                className="
-                  pointer-events-none
-                  absolute
-                  inset-0
-                  bg-black/0
-                  transition-colors
-                  duration-500
-                  group-hover/image:bg-black/[0.04]
-                "
-              />
-            </div>
-
-            {/* IMAGE 2 */}
-            <div
-              className={`
-                group/image
-                relative
-                min-h-0
-                flex-1
-                overflow-hidden
-                ${IMG_RADIUS}
-              `}
-            >
-              <img
-                src={project.col1Image2}
-                alt={`${project.name} preview 2`}
-                className="
-                  h-full
-                  w-full
-                  object-cover
-                  transition-transform
-                  duration-700
-                  ease-out
-                  group-hover/image:scale-[1.035]
-                "
-                loading="lazy"
-              />
-
-              <div
-                className="
-                  pointer-events-none
-                  absolute
-                  inset-0
-                  bg-black/0
-                  transition-colors
-                  duration-500
-                  group-hover/image:bg-black/[0.04]
-                "
-              />
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div
-            className={`
-              group/image
-              relative
-              min-h-0
-              flex-1
-              overflow-hidden
-              ${IMG_RADIUS}
-            `}
-            style={{
-              width: '61%',
-            }}
-          >
-            <img
-              src={project.col2Image}
-              alt={`${project.name} preview 3`}
-              className="
-                h-full
-                w-full
-                object-cover
-                transition-transform
-                duration-700
-                ease-out
-                group-hover/image:scale-[1.025]
-              "
-              loading="lazy"
+            <ProjectImage
+              src={project.col1Image1}
+              alt={`${project.name} preview 1`}
             />
 
-            <div
-              className="
-                pointer-events-none
-                absolute
-                inset-0
-                bg-black/0
-                transition-colors
-                duration-500
-                group-hover/image:bg-black/[0.04]
-              "
+            <ProjectImage
+              src={project.col1Image2}
+              alt={`${project.name} preview 2`}
+            />
+          </div>
+
+          {/* RIGHT COLUMN: THIRD IMAGE */}
+
+          <div
+            className="
+              flex
+              w-[61%]
+              min-w-0
+              shrink-0
+              items-center
+              justify-center
+              self-stretch
+            "
+          >
+            <ProjectImage
+              src={project.col2Image}
+              alt={`${project.name} preview 3`}
             />
           </div>
         </div>
@@ -350,6 +326,10 @@ function ProjectCard({
     </div>
   );
 }
+
+/* =========================================================
+   PROJECTS SECTION
+========================================================= */
 
 export default function ProjectsSection() {
   return (
@@ -379,7 +359,8 @@ export default function ProjectsSection() {
         md:pt-28
       "
     >
-      {/* ================= HEADING ================= */}
+      {/* SECTION HEADING */}
+
       <FadeIn delay={0} y={30}>
         <h2
           className="
@@ -399,7 +380,8 @@ export default function ProjectsSection() {
         </h2>
       </FadeIn>
 
-      {/* SMALL DETAIL */}
+      {/* DECORATIVE DETAIL */}
+
       <FadeIn delay={0.08} y={15}>
         <div
           className="
@@ -421,7 +403,8 @@ export default function ProjectsSection() {
         </div>
       </FadeIn>
 
-      {/* ================= PROJECT CARDS ================= */}
+      {/* PROJECT CARDS */}
+
       <div className="relative mx-auto max-w-6xl">
         {PROJECTS.map((project, index) => (
           <ProjectCard
