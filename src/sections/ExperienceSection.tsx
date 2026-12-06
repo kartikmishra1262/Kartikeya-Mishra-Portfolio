@@ -5,7 +5,7 @@ const EXPERIENCES = [
     number: '01',
     role: 'Graphic Design Intern',
     company: 'Abhyaas Classes',
-    duration: 'August 2026 – Present',
+    duration: 'July 2026 – Present',
     location: 'Gorakhpur, Uttar Pradesh',
     points: [
       {
