@@ -44,6 +44,26 @@ const PROJECTS: Project[] = [
     figmaUrl:
       'https://www.figma.com/design/Jr3a53gRk396XenOkWUAvm/ERadio---2025-Advanced-Mobile-Design-Course--Community-?node-id=0-1',
   },
+  {
+    number: '04',
+    category: 'Recruitment Assignment',
+    name: 'Credhive',
+    col1Image1: '/Projects/Credhive/Credhivemockup1.jpg',
+    col1Image2: '/Projects/Credhive/Credhivemockup2.jpg',
+    col2Image: '/Projects/Credhive/Credhivemockup3.jpg',
+    figmaUrl:
+      'https://www.figma.com/design/SdEElY9YjlaFsqcKxPQNWs/credhive.in-Redesign-Web?node-id=0-1&p=f&t=TOy9Mq7QnNqAZOEn-0',
+  },
+  {
+    number: '05',
+    category: 'Recruitment Assignment',
+    name: 'Greedy Adventures',
+    col1Image1: '/Projects/GreedyAdventures/Greedymockup1.jpg',
+    col1Image2: '/Projects/GreedyAdventures/Greedymockup2.jpg',
+    col2Image: '/Projects/GreedyAdventures/Greedymockup3.jpg',
+    figmaUrl:
+      'https://www.figma.com/design/QqqawDl3zNt0OXzzlqUD32/Greedy-Adventures-Web-Redesign?node-id=0-1&p=f&t=62TkzVJWTvcSrL6x-0',
+  },
 ];
 
 const TOTAL_CARDS = PROJECTS.length;
@@ -177,9 +197,7 @@ function ProjectCard({
           md:p-7
         "
       >
-        {/* =================================================
-            TOP ROW
-        ================================================= */}
+        {/* TOP ROW */}
 
         <div
           className="
@@ -264,9 +282,7 @@ function ProjectCard({
           <LiveProjectButton href={project.figmaUrl} />
         </div>
 
-        {/* =================================================
-            IMAGE GRID
-        ================================================= */}
+        {/* IMAGE GRID */}
 
         <div
           className="
