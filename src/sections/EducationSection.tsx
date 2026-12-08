@@ -53,6 +53,7 @@ export default function EducationSection() {
         {/* EDUCATION LIST */}
 
         <div className="mx-auto max-w-6xl border-t border-[#D7E2EA]/15">
+
           {/* 01 - INTERMEDIATE */}
 
           <FadeIn delay={0.1} y={30}>
@@ -210,24 +211,17 @@ export default function EducationSection() {
           </FadeIn>
         </div>
 
-        {/* ================= LANGUAGES + PORTFOLIO ================= */}
+        {/* ================= LANGUAGES ================= */}
 
         <div
           className="
             mx-auto
             mt-24
-            grid
             max-w-6xl
-            grid-cols-1
-            gap-14
             sm:mt-28
             md:mt-36
-            md:grid-cols-2
-            md:gap-16
           "
         >
-          {/* LANGUAGES */}
-
           <FadeIn delay={0.1} y={25}>
             <div>
               <div className="mb-5 flex items-center gap-3">
@@ -263,55 +257,6 @@ export default function EducationSection() {
                   <span className="mx-3 text-[#D7E2EA]/25">•</span>
                   English
                 </p>
-              </div>
-            </div>
-          </FadeIn>
-
-          {/* RESUME */}
-
-          <FadeIn delay={0.16} y={25}>
-            <div>
-              <div className="mb-5 flex items-center gap-3">
-                <span className="h-[5px] w-[5px] rounded-full bg-[#D7E2EA]/50" />
-
-                <h3
-                  className="
-                    font-semibold
-                    uppercase
-                    tracking-[0.15em]
-                    text-[#D7E2EA]/50
-                  "
-                  style={{
-                    fontSize: "clamp(0.75rem, 1vw, 0.9rem)",
-                  }}
-                >
-                  Resume
-                </h3>
-              </div>
-
-              <div className="border-t border-[#D7E2EA]/15 pt-7">
-                <a
-                  href="/Kartikeya_Mishra_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block"
-                >
-                  <p
-                    className="
-                      font-semibold
-                      tracking-[-0.025em]
-                      text-[#D7E2EA]
-                      transition-opacity
-                      duration-300
-                      hover:opacity-60
-                    "
-                    style={{
-                      fontSize: "clamp(1.5rem, 3vw, 2.5rem)",
-                    }}
-                  >
-                    Kartikeya Mishra Resume
-                  </p>
-                </a>
               </div>
             </div>
           </FadeIn>
