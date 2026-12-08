@@ -1,8 +1,7 @@
-import FadeIn from '../components/FadeIn';
+﻿import FadeIn from '../components/FadeIn';
 import Magnet from '../components/Magnet';
 import ContactButton from '../components/ContactButton';
 
-const NAV_LINKS = ['About', 'Skills', 'Projects'];
 const PORTRAIT_URL = '/profile-new.png';
 
 export default function HeroSection() {
@@ -94,101 +93,24 @@ export default function HeroSection() {
           NAVBAR
       ================================================== */}
 
-      <FadeIn delay={0} y={-20} as="nav">
-        <div
-          className="
-            relative
-            z-50
-            mx-auto
-            flex
-            w-full
-            max-w-[1800px]
-            items-center
-            justify-between
-            px-5
-            pt-6
-            sm:px-8
-            md:px-10
-            md:pt-8
-          "
+                  {/* RESUME BUTTON - TOP RIGHT */}
+      <div className="absolute right-5 top-6 z-50 sm:right-8 sm:top-8 md:right-10">
+        <a
+          href="/Kartikeya_Mishra_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="View Kartikeya Mishra Resume"
+          className="inline-block rounded-full text-white font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base transition-opacity duration-200 hover:opacity-90"
+          style={{
+            background: "linear-gradient(145deg, #0F1113 0%, #181B1E 45%, #24282C 52%, #171A1D 70%, #0E1012 100%)",
+            boxShadow: "0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.12), inset 0 -1px 2px rgba(0, 0, 0, 0.7)",
+            outline: "1px solid rgba(190, 198, 205, 0.35)",
+            outlineOffset: "-2px",
+          }}
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="
-                group
-                relative
-                pb-2
-                text-[10px]
-                font-semibold
-                uppercase
-                tracking-[0.22em]
-                text-[#D7E2EA]/70
-                transition-colors
-                duration-300
-                hover:text-[#F4F7F9]
-                sm:text-xs
-                md:text-sm
-              "
-            >
-              {link}
-
-              <span
-                className="
-                  absolute
-                  bottom-0
-                  left-0
-                  h-px
-                  w-0
-                  bg-[#D7E2EA]
-                  transition-all
-                  duration-500
-                  group-hover:w-full
-                "
-              />
-            </a>
-          ))}
-
-          <button
-            type="button"
-            onClick={scrollToContact}
-            className="
-              group
-              relative
-              pb-2
-              text-[10px]
-              font-semibold
-              uppercase
-              tracking-[0.22em]
-              text-[#D7E2EA]/70
-              transition-colors
-              duration-300
-              hover:text-[#F4F7F9]
-              sm:text-xs
-              md:text-sm
-            "
-          >
-            Contact
-
-            <span
-              className="
-                absolute
-                bottom-0
-                left-0
-                h-px
-                w-0
-                bg-[#D7E2EA]
-                transition-all
-                duration-500
-                group-hover:w-full
-              "
-            />
-          </button>
-        </div>
-      </FadeIn>
-
-      {/* ==================================================
+          Resume ↗
+        </a>
+      </div>{/* ==================================================
           HI, I'M - BEHIND PORTRAIT
       ================================================== */}
 
@@ -552,3 +474,4 @@ export default function HeroSection() {
     </section>
   );
 }
+
